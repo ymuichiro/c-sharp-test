@@ -1,0 +1,33 @@
+@HelloWorldApi_HostAddress = http://localhost:5198
+
+# ダミートークンを取得
+POST {{HelloWorldApi_HostAddress}}/api/auth/dummy-token
+Accept: application/json
+
+###
+
+# 認証なしでHello World（Public）にアクセス
+GET {{HelloWorldApi_HostAddress}}/api/hello/public
+Accept: application/json
+
+###
+
+# JWT認証が必要なHello Worldにアクセス（トークンなし - エラーになる）
+GET {{HelloWorldApi_HostAddress}}/api/hello
+Accept: application/json
+
+###
+
+# JWT認証が必要なHello Worldにアクセス（上記で取得したトークンを使用）
+# 上記のダミートークン取得APIでトークンを取得してから、以下の{token}部分に貼り付けてください
+GET {{HelloWorldApi_HostAddress}}/api/hello
+Accept: application/json
+Authorization: Bearer {token}
+
+###
+
+# 既存のWeatherForecast API
+GET {{HelloWorldApi_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
